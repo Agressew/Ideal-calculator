@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mem Kalkulyator — Trend Javoblar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Asosiy ranglar va Neomorfik (Neumorphism) stillari */
+        :root {
+            --bg-main: #EAEDF0;
+            --btn-face: #EAEDF0;
+            --shadow-dark: #CBD0D9;
+            --shadow-light: #FFFFFF;
+            --text-primary: #5E626B;
+            --text-secondary: #8A909C;
+            --yellow-main: #F5C31E;
+            --yellow-light: #FFE066;
+            --yellow-dark: #C89B0C;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #DFE3E9;
+            margin: 0;
+            padding: 0;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Telefon va Noutbuk ekranlariga moslashuvchan asosiy konteyner */
+        .phone-shell {
+            background-color: var(--bg-main);
+            width: 100%;
+            max-width: 420px;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px 22px 18px 22px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+        /* Planshet va Noutbuk ekranlari uchun markazlashgan karta ko'rinishi */
+        @media (min-width: 640px) {
+            body {
+                padding: 24px;
+                background: radial-gradient(circle at top left, #E9EDF2, #D5DBE3);
+            }
+            .phone-shell {
+                width: 400px;
+                max-width: 92vw;
+                min-height: 760px;
+                max-height: 88dvh;
+                border-radius: 44px;
+                padding: 28px 24px 20px 24px;
+                box-shadow: 
+                    22px 22px 60px #BEC4CE,
+                    -22px -22px 60px #FFFFFF;
+                border: 4px solid #F6F8FA;
+            }
+        }
+
+        /* Neomorfik tugma tashqi halqasi (Bevel ring effekti) */
+        .neu-btn {
+            position: relative;
+            border-radius: 9999px;
+            background: linear-gradient(145deg, #F7F9FB, #DCE1E8);
+            box-shadow: 
+                6px 6px 14px var(--shadow-dark),
+                -6px -6px 14px var(--shadow-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.1s ease;
+            padding: 5px;
+            border: none;
+            outline: none;
+        }
+
+        /* Tugmaning ichki qabariq yuzasi */
+        .neu-btn-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            background: linear-gradient(145deg, #E6EAF0, #F4F6F9);
+            box-shadow: 
+                inset 2px 2px 4px rgba(255, 255, 255, 0.85),
+                inset -2px -2px 5px rgba(203, 208, 217, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: clamp(1.35rem, 4.5vw, 1.65rem);
+            font-weight: 400;
+            transition: all 0.1s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #E2E6EC;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Telefon ekrani konteyneri */
+        .phone-shell {
+            background-color: var(--bg-main);
+            width: 100%;
+            max-width: 410px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 22px 18px 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 500px) {
+            .phone-shell {
+                min-height: 820px;
+                max-height: 860px;
+                border-radius: 42px;
+                box-shadow: 
+                    20px 20px 60px #c5cad3,
+                    -20px -20px 60px #ffffff;
+                border: 4px solid #F7F9FB;
+            }
+        }
+
+        /* Neomorfik tugma tashqi halqasi (Bevel ring effekti) */
+        .neu-btn {
+            position: relative;
+            border-radius: 9999px;
+            background: linear-gradient(145deg, #F8FAFC, #E2E6EC);
+            box-shadow: 
+                6px 6px 14px var(--shadow-dark),
+                -6px -6px 14px var(--shadow-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease;
+            padding: 5px;
+        }
+
+        /* Tugmaning ichki qabariq yuzasi */
+        .neu-btn-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            background: linear-gradient(145deg, #EBEEF3, #F5F7FA);
+            box-shadow: 
+                inset 2px 2px 4px rgba(255, 255, 255, 0.8),
+                inset -2px -2px 5px rgba(209, 214, 223, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 1.65rem;
+            font-weight: 400;
+            transition: all 0.12s ease;
+        }
+
+        /* Tugma bosilgandagi effekt */
+        .neu-btn:active, .neu-btn.pressed {
+            transform: scale(0.95);
+            box-shadow: 
+                2px 2px 6px var(--shadow-dark),
+                -2px -2px 6px var(--shadow-light);
+        }
+
+        .neu-btn:active .neu-btn-inner, .neu-btn.pressed .neu-btn-inner {
+            background: linear-gradient(145deg, #E2E6EC, #F0F3F7);
+            box-shadow: 
+                inset 3px 3px 7px rgba(188, 195, 207, 0.7),
+                inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+        }
+
+        /* AC tugmasining rasmdagi kabi qora/to‘q kulrang yarim halqa aksenti */
+        .neu-btn-ac {
+            background: conic-gradient(from 40deg, #2D3138 0deg, #4B515C 120deg, #E5E9F0 210deg, #FFFFFF 300deg, #2D3138 360deg);
+            padding: 4px;
+        }
+
+        .neu-btn-ac .neu-btn-inner {
+            font-size: 1.35rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        /* Sariq '=' tugmasi (rasmdagi kabi oltin-sariq 3D neomorfik tugma) */
+        .neu-btn-equal {
+            background: linear-gradient(145deg, #FDE272, #D8A90D);
+            box-shadow: 
+                6px 6px 14px rgba(209, 178, 70, 0.45),
+                -6px -6px 14px #FFFFFF;
+            padding: 5px;
+        }
+
+        .neu-btn-equal .neu-btn-inner {
+            background: linear-gradient(145deg, #F3C11A, #F9CE34);
+            box-shadow: 
+                inset 2px 2px 5px rgba(255, 245, 190, 0.7),
+                inset -2px -2px 5px rgba(184, 138, 0, 0.45);
+            color: #5C4904;
+            font-size: 1.85rem;
+            font-weight: 500;
+        }
+
+        .neu-btn-equal:active .neu-btn-inner, .neu-btn-equal.pressed .neu-btn-inner {
+            background: linear-gradient(145deg, #E0B010, #F5C51E);
+            box-shadow: 
+                inset 4px 4px 8px rgba(166, 124, 0, 0.55),
+                inset -2px -2px 6px rgba(255, 240, 170, 0.6);
+        }
+
+        /* Grid va tugma o‘lchamlari */
+        .keypad-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: clamp(10px, 3vw, 15px);
+        }
+
+        .btn-circle {
+            aspect-ratio: 1 / 1;
+            width: 100%;
+        }
+
+        .btn-pill {
+            grid-column: span 2;
+            width: 100%;
+            height: 100%;
+        }
+
+        .btn-pill .neu-btn-inner {
+            justify-content: flex-start;
+            padding-left: clamp(22px, 6vw, 30px);
+        }
+
+        /* iOS uslubidagi Frosted Glass Modal (Qalqib chiquvchi oyna) */
+        .ios-modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(25, 28, 34, 0.32);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 40;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+
+        .ios-modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .ios-alert-box {
+            width: 100%;
+            max-width: 280px;
+            background: rgba(248, 249, 251, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 16px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+            overflow: hidden;
+            text-align: center;
+            transform: scale(1.08);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+        }
+
+        .ios-modal-backdrop.active .ios-alert-box {
+            transform: scale(1);
+        }
+
+        .ios-alert-btn {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 16px;
+            background: transparent;
+            border: none;
+            border-top: 1px solid rgba(60, 60, 67, 0.16);
+            cursor: pointer;
+            transition: background 0.12s ease;
+        }
+
+        .ios-alert-btn:active {
+            background: rgba(0, 0, 0, 0.06);
+        }
+
+        /* Mem kartasi animatsiyasi */
+        @keyframes memePop {
+            0% {
+                opacity: 0;
+                transform: translateY(14px) scale(0.94);
+            }
+            65% {
+                opacity: 1;
+                transform: translateY(-3px) scale(1.015);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .meme-animate {
+            animation: memePop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Neomorfik mem konteyneri */
+        .meme-card-neu {
+            background: linear-gradient(145deg, #F4F6F9, #E3E7EE);
+            box-shadow: 
+                inset 4px 4px 9px #CDD3DC,
+                inset -4px -4px 9px #FFFFFF;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* Trend badge porlashi */
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .emoji-bounce {
+            display: inline-block;
+            animation: pulseGlow 1.6s infinite ease-in-out;
+        }
+
+        /* Pastki uy chizig‘i (rasmdagi kabi) */
+        .home-indicator {
+            width: 115px;
+            height: 4px;
+            background-color: #BFC4CE;
+            border-radius: 999px;
+            margin: 14px auto 0 auto;
+        }
+
+        /* Scrollbar yashirish */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-shell">
+        <!-- Displey va Mem chiqish qismi (Yuqori panel olib tashlandi, toza minimalist ko'rinish) -->
+        <div class="flex-1 flex flex-col justify-end pb-5 pt-4 min-h-[210px]">
+            
+            <!-- Mem kartasi (faqat 2 bosqichli tasdiqdan keyin ko‘rinadi) -->
+            <div id="memePanel" class="hidden meme-card-neu p-3.5 mb-3.5 relative">
+                <div class="flex items-start gap-3">
+                    <div id="memeEmoji" class="text-4xl leading-none select-none emoji-bounce pt-0.5">😂</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-1 mb-1">
+                            <span id="memeTag" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#F5C31E]/25 text-[#7D5E00]">
+                                #TOSHKENT_VIBE
+                            </span>
+                            <button id="copyMemeBtn" class="text-[11px] font-medium text-[#5E626B] hover:text-black px-2 py-0.5 rounded-md bg-white/80 active:scale-95 transition shadow-xs" title="Memni nusxalash">
+                                📋 Nusxa
+                            </button>
+                        </div>
+                        <p id="memeSubtext" class="text-[13.5px] leading-snug text-[#464A53] font-medium">
+                            Mem matni shu yerda chiqadi...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- O'ng tomonga tekislangan ifoda va katta javob ekrani -->
+            <div class="text-right px-1">
+                <div id="expressionDisplay" class="text-[16px] text-[#858B96] font-normal tracking-wide min-h-[24px] overflow-x-auto no-scrollbar whitespace-nowrap">
+                    &nbsp;
+                </div>
+                <div id="mainDisplay" class="text-[48px] sm:text-[52px] leading-[1.12] font-normal text-[#5E626B] tracking-tight break-words transition-all duration-200 mt-1">
+                    0
+                </div>
+            </div>
+        </div>
+
+        <!-- Tugmalar paneli (Rasmdagi aniq joylashuv: 4 ustun x 5 qator) -->
+        <div class="keypad-grid">
+            <!-- 1-qator: AC, √, %, ÷ -->
+            <button class="neu-btn neu-btn-ac btn-circle" data-action="clear">
+                <div class="neu-btn-inner">AC</div>
+            </button>
+            <button class="neu-btn btn-circle" data-action="sqrt">
+                <div class="neu-btn-inner">√</div>
+            </button>
+            <button class="neu-btn btn-circle" data-action="percent">
+                <div class="neu-btn-inner">%</div>
+            </button>
+            <button class="neu-btn btn-circle" data-op="÷">
+                <div class="neu-btn-inner">÷</div>
+            </button>
+
+            <!-- 2-qator: x, 1, 2, 3 -->
+            <button class="neu-btn btn-circle" data-op="x">
+                <div class="neu-btn-inner" style="font-size: 1.45rem;">x</div>
+            </button>
+            <button class="neu-btn btn-circle" data-num="1">
+                <div class="neu-btn-inner">1</div>
+            </button>
+            <button class="neu-btn btn-circle" data-num="2">
+                <div class="neu-btn-inner">2</div>
+            </button>
+            <button class="neu-btn btn-circle" data-num="3">
+                <div class="neu-btn-inner">3</div>
+            </button>
+
+            <!-- 3-qator: -, 4, 5, 6 -->
+            <button class="neu-btn btn-circle" data-op="-">
+                <div class="neu-btn-inner">-</div>
+            </button>
+            <button class="neu-btn btn-circle" data-num="4">
+                <div class="neu-btn-inner">4</div>
+            </button>
+            <button class="neu-btn btn-circle" data-num="5">
+                <div class="neu-btn-inner">5</div>
+            </button>
+            <button class="neu-btn btn-circle" data-num="6">
+                <div class="neu-btn-inner">6</div>
+            </button>
+
+            <!-- 4-qator: +, 7, 8, 9 -->
+            <button class="neu-btn btn-circle" data-op="+">
+                <div class="neu-btn-inner">+</div>
+            </button>
+            <button class="neu-btn btn-circle" data-num="7">
+                <div class="neu-btn-inner">7</div>
+            </button>
+            <button class="neu-btn btn-circle" data-num="8">
+                <div class="neu-btn-inner">8</div>
+            </button>
+            <button class="neu-btn btn-circle" data-num="9">
+                <div class="neu-btn-inner">9</div>
+            </button>
+
+            <!-- 5-qator: = (sariq), 0 (uzunchoq kapsula), , (vergul) -->
+            <button class="neu-btn neu-btn-equal btn-circle" data-action="equals">
+                <div class="neu-btn-inner">=</div>
+            </button>
+            <button class="neu-btn btn-pill" data-num="0">
+                <div class="neu-btn-inner">0</div>
+            </button>
+            <button class="neu-btn btn-circle" data-action="comma">
+                <div class="neu-btn-inner">,</div>
+            </button>
+        </div>
+
+        <!-- Rasmdagi pastki chiziqcha -->
+        <div class="home-indicator"></div>
+
+        <!-- iOS uslubidagi 2 bosqichli tasdiqlash oynasi -->
+        <div id="iosConfirmModal" class="ios-modal-backdrop">
+            <div class="ios-alert-box">
+                <div class="px-4 pt-5 pb-4">
+                    <div id="iosModalEmoji" class="text-2xl mb-1.5">🤔</div>
+                    <h3 id="iosModalTitle" class="text-[17px] font-semibold text-[#1C1C1E] leading-snug">
+                        Rostanam javobni bilmoqchimisan?
+                    </h3>
+                    <p id="iosModalDesc" class="text-[13px] text-[#5C5C60] mt-1 leading-tight">
+                        Keyin afsuslanib yurmagin tag‘in, oka...
+                    </p>
+                </div>
+
+                <!-- 1-bosqich tugmalari: Yo'q | Ha -->
+                <div id="iosStep1Buttons" class="grid grid-cols-2">
+                    <button id="iosBtnNo" class="ios-alert-btn font-normal text-[#007AFF] border-r border-[#3C3C43]/15">
+                        Yo‘q
+                    </button>
+                    <button id="iosBtnYes" class="ios-alert-btn font-semibold text-[#007AFF]">
+                        Ha
+                    </button>
+                </div>
+
+                <!-- 2-bosqich tugmasi: Manga javob kere -->
+                <div id="iosStep2Buttons" class="hidden flex-col">
+                    <button id="iosBtnNeedAnswer" class="ios-alert-btn font-semibold text-[#007AFF]">
+                        Manga javob kere
+                    </button>
+                    <button id="iosBtnCancel2" class="ios-alert-btn font-normal text-[#8E8E93] text-[14px] py-2.5">
+                        Bo‘pti, kerakmas
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nusxalash xabarnomasi (Toast) -->
+        <div id="toastMsg" class="fixed top-6 left-1/2 -translate-x-1/2 bg-[#2D3138] text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+            Mem nusxalandi, brat! 🔥
+        </div>
+    </div>
+
+    <script>
+        /**
+         * MEM KALKULYATOR — 100 ta Haqiqiy Toshkent Shevasidagi Noyob Memlar
+         * Web Audio API tugma tovushlari va 2 bosqichli iOS tasdiqlash oynasi bilan.
+         */
+
+        // 1. Web Audio API orqali tugmalar bosilganda yoqimli ovoz chiqarish
+        class SoundEngine {
+            constructor() {
+                this.ctx = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            // Har bir tugma bosilganda chiqadigan taktil "click/pop" ovozi
+            playClick(type = 'num') {
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+
+                    let startFreq = 580;
+                    let endFreq = 160;
+                    if (type === 'op') { startFreq = 460; endFreq = 140; }
+                    else if (type === 'ac') { startFreq = 380; endFreq = 110; }
+                    else if (type === 'eq') { startFreq = 680; endFreq = 260; }
+                    else if (type === 'ios') { startFreq = 740; endFreq = 320; }
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(startFreq, now);
+                    osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.048);
+
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.055);
+                } catch (e) {}
+            }
+
+            // Mem chiqqanda chalinadigan maxsus ovoz effekti
+            playMemeSound(type = 'pop') {
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const now = this.ctx.currentTime;
+
+                    if (type === 'vine') {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(140, now);
+                        osc.frequency.exponentialRampToValueAtTime(36, now + 0.45);
+                        gain.gain.setValueAtTime(0.32, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.5);
+                    } else if (type === 'bruh') {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(215, now);
+                        osc.frequency.linearRampToValueAtTime(92, now + 0.34);
+                        gain.gain.setValueAtTime(0.12, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.38);
+                    } else {
+                        const freqs = [523.25, 659.25, 783.99, 1046.5];
+                        freqs.forEach((f, idx) => {
+                            const o = this.ctx.createOscillator();
+                            const g = this.ctx.createGain();
+                            o.type = 'sine';
+                            o.frequency.setValueAtTime(f, now + idx * 0.045);
+                            g.gain.setValueAtTime(0.08, now + idx * 0.045);
+                            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.25);
+                            o.connect(g);
+                            g.connect(this.ctx.destination);
+                            o.start(now + idx * 0.045);
+                            o.stop(now + idx * 0.045 + 0.26);
+                        });
+                    }
+                } catch (e) {}
+            }
+        }
+
+        const sound = new SoundEngine();
+
+        // 2. 100 TA HAQIQIY TOSHKENT SHEVASIDAGI NOYOB MEMLAR BAZASI
+        const TASHKENT_MEMES = [
+            { id: 't1', headline: '11 (yopishdi!)', text: 'Vay bratishka, 1 ga 1 ni qo‘shsa yonma-yon 11 bo‘ladi-de, matematika domlangga salom etib qo‘y!', emoji: '🤓', tag: '#KLASSIKA', sound: 'pop' },
+            { id: 't2', headline: '5 (Katta oka)', text: '2 + 2 = 5! Katta oka shunaqa didi, ko‘p tortishmagin-de, xo‘p deb ketvur.', emoji: '🕶️', tag: '#KATTA_OKA', sound: 'vine' },
+            { id: 't3', headline: 'Malibu 2 Qora', text: '777 chiqdimi, brat? Tabriklayman, endi bitta krugovoy tonirovka yopishtirsang bo‘ldi!', emoji: '🚘', tag: '#AVTO_TOSHKENT', sound: 'pop' },
+            { id: 't4', headline: 'Karmonda: 0', text: 'Oylik tushishiga hali 18 kun bor, kalkulyatoram ahvolingni ko‘rib yig‘lavordi-yu...', emoji: '🥲', tag: '#OYLIK_QANI', sound: 'bruh' },
+            { id: 't5', headline: '3... 2... 1... 💥', text: 'Nolga bo‘lib bo‘midi, jigar! Hozir telefoningdan tutun chiqib ketadi, nariroq tur!', emoji: '☢️', tag: '#XAVFLI_AMAL', sound: 'vine' },
+            { id: 't6', headline: 'Soliq kelyapti', text: 'Eshik taqillavotti... Buncha ko‘p pulni qattan oldiz, okaxon? Deklaratsiya bormi?', emoji: '🚔', tag: '#MILLIARDER', sound: 'vine' },
+            { id: 't7', headline: 'Tashkent City', text: 'Bu pulingga Tashkent City da bitta kofe bilan yarimta kruassan beradi xolos, uka.', emoji: '☕', tag: '#NARX_NAVO', sound: 'bruh' },
+            { id: 't8', headline: 'Sigma Boy 🗿', text: 'Hisob-kitobni yig‘ishtir, Sigma bollaga javob shundoq ham ko‘zidan ko‘rinib turadi.', emoji: '🗿', tag: '#SIGMA_VIBE', sound: 'vine' },
+            { id: 't9', headline: 'Osh bo‘lsin!', text: 'Javobni nima qilasan, bugun payshanba-ku! Choyxonada 1 kilo devzira osh damlanib bo‘ldi.', emoji: '🍛', tag: '#PAYSHANBA_OSH', sound: 'pop' },
+            { id: 't10', headline: 'Kallam qotdi', text: 'Bunaqa qiyin misolni man emas, Ilon Mask ham hisoblab beromidi, bratishka!', emoji: '🧠', tag: '#ERROR_404', sound: 'bruh' },
+            { id: 't11', headline: 'Uydagila bilmasin', text: 'Xarajatlani hisoblavossanmi? Chekni darrov yirtib tashagin, uydagila ko‘rib qolmasin!', emoji: '🤫', tag: '#SIRLI_XARAJAT', sound: 'pop' },
+            { id: 't12', headline: 'Nasiyaga yozvor', text: 'Pul yetmayaptimi? Muammo yo‘q, 12 oyga bo‘lib to‘lashga rasmiylashtirib tashimiz!', emoji: '🍇', tag: '#NASIYA_SAVDO', sound: 'pop' },
+            { id: 't13', headline: 'Qo‘shnini o‘g‘li', text: 'Qo‘shnini o‘g‘li bu misolni 3 yoshida miyasida yechib bo‘ganakan, san bo‘sang...', emoji: '😒', tag: '#QOSHNINI_OGLI', sound: 'bruh' },
+            { id: 't14', headline: 'Chilonzor probka', text: 'Chilonzordan Yunusobodgacha bo‘gan probkadek tugamaydigan javob chiqdi-yu, oka!', emoji: '🚦', tag: '#TOSHKENT_PROBKA', sound: 'bruh' },
+            { id: 't15', headline: 'Kredit yopildi!', text: 'Hazillashdim, yana 4 yilu 11 oy to‘lashing kere. Bor, ishla bratishka!', emoji: '🏦', tag: '#KREDIT_HAYOT', sound: 'vine' },
+            { id: 't16', headline: 'Chorsu bozor', text: 'Yaxlitlab 100 ming berovring, baraka topasiz, mayda qaytimim yo‘g‘idi, ukam!', emoji: '👵', tag: '#CHORSU_STYLE', sound: 'pop' },
+            { id: 't17', headline: 'Svet o‘chdi 💡', text: 'Hisob-kitob qizib ketganidan mahalladagi transformator ko‘taromadi, sham yoq!', emoji: '🕯️', tag: '#SVET_YOQ', sound: 'bruh' },
+            { id: 't18', headline: 'Sergeliga yetmidi', text: 'Qo‘ysangiz-chi oka, bu raqamla bilan Toshkentdan Sergeliga ham yetib bo‘midi-yu!', emoji: '🚇', tag: '#SERGELI_EXPRESS', sound: 'pop' },
+            { id: 't19', headline: 'Dushanbadan...', text: 'Dietaniyam, pul yig‘ishniyam, o‘qishniyam xudo xohlasa Dushanbadan boshlimiz!', emoji: '📅', tag: '#DUSHANBA', sound: 'bruh' },
+            { id: 't20', headline: 'Mushuk hayron', text: 'San hozir rostdanam shu oddiy sonni kalkulyatorda terdingmi, jigar?!', emoji: '🐱', tag: '#DANGASA', sound: 'vine' },
+            { id: 't21', headline: 'Sovuq tushdi', text: 'Qish keldi, schyotchik aylanvotti, lekin batareya muzdek, choy ichib o‘tir!', emoji: '🥶', tag: '#QISH_VIBE', sound: 'bruh' },
+            { id: 't22', headline: 'Ey, to‘xta!', text: 'Bu sanga kino emas, real hayot! Raqamlani boshqatdan terib ko‘r-chi!', emoji: '🎬', tag: '#OZBEK_KINO', sound: 'vine' },
+            { id: 't23', headline: 'Besh ketdim 👏', text: 'Matematikadan 2 ogan bo‘sangam, tugmalani juda chiroyli bosding, gap yo‘q!', emoji: '🏆', tag: '#MOTIVATSIYA', sound: 'pop' },
+            { id: 't24', headline: 'Dollar ko‘tarildi', text: 'San "=" ni bosguningcha dollar kursi yana 20 so‘mga oshib ketdi-yu, oka!', emoji: '💵', tag: '#VALYUTA', sound: 'vine' },
+            { id: 't25', headline: '3 minglik somsa', text: 'Eh, 2015-yilda bu pulingga 4 ta tandir somsa bilan bitta choy berardi-ya...', emoji: '🥟', tag: '#NOSTALGIYA', sound: 'bruh' },
+            { id: 't26', headline: 'ChatGPT charchadi', text: 'Hatto ChatGPT ham "O‘zing hisoblavol, man uxladim" deb chiqib ketdi.', emoji: '🤖', tag: '#AI_CHARCHADI', sound: 'bruh' },
+            { id: 't27', headline: 'To‘yga to‘yana', text: 'Daftarga yozib qo‘y: falonchi 200 ming berdi, endi uning to‘yiga 300 ming oborasan!', emoji: '📒', tag: '#TOYONA', sound: 'pop' },
+            { id: 't28', headline: 'Kaptiva 4', text: 'Raqamla shunaqa chiroyli chiqdiki, xuddi Captiva 4 ning dizaynidek-a!', emoji: '🚙', tag: '#LEGEND', sound: 'pop' },
+            { id: 't29', headline: 'Ko‘k choy ich', text: 'Asabiylashmagin, javob chiqmasa nima bo‘pti? Muhimi sog‘liq, bitta ko‘k choy damla!', emoji: '🫖', tag: '#CHILL_MODE', sound: 'pop' },
+            { id: 't30', headline: 'Yandex 3.5x', text: 'Yomg‘ir tomchiladi deguncha Yandex narxi osmonga chiqib ketdi, piyoda ketovramiz!', emoji: '🚕', tag: '#TAKSI_NARXI', sound: 'bruh' },
+            { id: 't31', headline: 'Keshbek: 1%', text: 'Soliq ilovasida skaner qisang 125 so‘m keshbek tushadi, boyib ketasan brat!', emoji: '📲', tag: '#KESHBEK', sound: 'pop' },
+            { id: 't32', headline: 'Sessiya keldi', text: 'Shpargalkada bu formula yo‘g‘idi-ku, domla tepangda qarab turibdi, bos!', emoji: '😰', tag: '#IMTIHON', sound: 'vine' },
+            { id: 't33', headline: 'Katta bola bo‘psan', text: 'Bunaqa katta sonlani qo‘shishni kim o‘rgatdi? Biznes boshlavossanmi diman?', emoji: '💼', tag: '#BIZNESMEN', sound: 'pop' },
+            { id: 't34', headline: 'Uxlab qoldim 😴', text: 'Obeddan keyin kalkulyatorniyam ko‘zi ilinib, javobni chalkashtirib yubordi.', emoji: '🥱', tag: '#OBED_VAQTI', sound: 'bruh' },
+            { id: 't35', headline: 'Javob: Ha', text: 'Ba’zida raqamla emas, shunchaki "Ha, brat, to‘g‘ri etasan" degan gap kere bo‘ladi.', emoji: '✅', tag: '#FALSAFA', sound: 'pop' },
+            { id: 't36', headline: 'Cheksizlik ∞', text: 'Xuddi onamning "Qachon uylanasan?" degan savolidek tugamaydigan son chiqdi!', emoji: '💍', tag: '#OILAVIY_SAVOL', sound: 'vine' },
+            { id: 't37', headline: 'Telegram Premium', text: 'Javobni ko‘rish uchun Telegram Premium obunasini sotib oling (hazil, bosvur).', emoji: '⭐', tag: '#PREMIUM', sound: 'pop' },
+            { id: 't38', headline: '6 six shashlik', text: 'Hisob-kitobni yig‘ishtir, 6 six qiyma shashlik bilan non zakaz qilamiz!', emoji: '🍢', tag: '#SHASHLIK_TIME', sound: 'pop' },
+            { id: 't39', headline: 'Wi-Fi qotdi...', text: 'Javob yuklanvotti... 99%... Internet uzilib qoldi, modemni o‘chirib yoq!', emoji: '📶', tag: '#INTERNET', sound: 'bruh' },
+            { id: 't40', headline: 'Baxt formulasi', text: 'Pul + Ko‘k choy + Dam olish = Mana shu san tergan raqamla!', emoji: '✨', tag: '#BAXT', sound: 'pop' },
+            { id: 't41', headline: 'Qarz daftar', text: 'O‘rtog‘ing "Ertaga tashab beraman" degan pulning foizi shu yerda yotibdi!', emoji: '🧾', tag: '#QARZ_MEM', sound: 'vine' },
+            { id: 't42', headline: 'Mahalla xolala', text: 'Mahalladagi xolala bu raqamni ko‘rsa, ertaga 3 barobar ko‘paytirib gapirishadi!', emoji: '📡', tag: '#MAHALLA_NEWS', sound: 'pop' },
+            { id: 't43', headline: 'Muzdek latte', text: 'Miya qizib ketdi-yu, bitta muzdek kofe ichmasak bo‘midi, bratishka.', emoji: '🧋', tag: '#COFFEE_TIME', sound: 'pop' },
+            { id: 't44', headline: 'Pifagor yig‘ladi', text: 'Pifagor tirik bo‘ganda bu hisobni ko‘rib, teoremasini qaytib olardi-ya!', emoji: '📐', tag: '#GEOMETRIYA', sound: 'bruh' },
+            { id: 't45', headline: 'Oxirgi narxi shu', text: 'Aka, undan kamiga o‘zimga tushmayapti, barakasini bersin, olib ketovring!', emoji: '🤝', tag: '#SAVDO', sound: 'pop' },
+            { id: 't46', headline: 'Soat 03:00', text: 'Tungi soat 3 da kalkulyatorda nima hisoblavossan? Uxlasang-chi, uka!', emoji: '🦉', tag: '#TUNGI_HAYOT', sound: 'bruh' },
+            { id: 't47', headline: 'Ko‘z tegmasin 🧿', text: 'Juda chiroyli javob chiqdi, bitta isiriq tutatib yuborish kere ekan!', emoji: '🧿', tag: '#ISIRIQ', sound: 'pop' },
+            { id: 't48', headline: 'Nokaut! 🥊', text: 'Bu misol saning miyangni 1-raunddayoq nokautga tushirib qo‘ydi-ku!', emoji: '🥊', tag: '#SPORT', sound: 'vine' },
+            { id: 't49', headline: 'Qovun tushirding', text: 'Hechqisi yo‘q, hamma ham xato qiladi, lekin saniki rekord bo‘ldi-da!', emoji: '🍈', tag: '#QOVUN', sound: 'bruh' },
+            { id: 't50', headline: 'Super Kontrakt', text: 'Ball yetmadimi? Muammo yo‘q, shu summani to‘lasang talabasan, tabriklayman!', emoji: '🎓', tag: '#ABITURIYENT', sound: 'vine' },
+            { id: 't51', headline: 'GAI to‘xtatdi', text: 'Hujjatlani tayyorla, oka! Tezlikni oshirib yubording raqam terishda!', emoji: '👮‍♂️', tag: '#RADAR', sound: 'vine' },
+            { id: 't52', headline: 'Domla: "2!"', text: 'Doskaga chiq, kundaligingni opkel! Nega kalkulyator ishlatvossan?!', emoji: '📏', tag: '#MAKTAB', sound: 'vine' },
+            { id: 't53', headline: 'Oltin baliqcha', text: '3 ta tilak et, lekin matematikadan uy ishingni baribir qilib bermiman!', emoji: '🐠', tag: '#ERTAK', sound: 'pop' },
+            { id: 't54', headline: 'Issiq patir', text: 'Issiq patir bilan qaymoq bo‘sa, har qanaqa misol o‘zidan-o‘zi yechiladi!', emoji: '🥐', tag: '#NONUSHTA', sound: 'pop' },
+            { id: 't55', headline: 'Xaker hujumi 💻', text: 'Pentagon tizimiga kirishga 1 qadam qoldi... Yana bitta "=" bosib ko‘r-chi!', emoji: '👨‍💻', tag: '#HACKERMAN', sound: 'vine' },
+            { id: 't56', headline: 'Ko‘p o‘ylama', text: 'Ko‘p o‘ylasang soching to‘kiladi, javobni shundoqligicha qabul qivur!', emoji: '💇‍♂️', tag: '#MASLAHAT', sound: 'pop' },
+            { id: 't57', headline: 'Katta rahmat!', text: 'Tugmalarimni bosganing uchun rahmat, zerikib o‘tirganidim o‘zi!', emoji: '🥰', tag: '#MEHRIBON', sound: 'pop' },
+            { id: 't58', headline: 'Qayta urinish...', text: 'Tizim xatosi: Foydalanuvchi haddan tashqari aqlli ekan, kallam yetmadi!', emoji: '🌟', tag: '#GENIUS', sound: 'pop' },
+            { id: 't59', headline: 'Bum-shakalaka!', text: 'Mana bu haqiqiy kutilmagan burilish bo‘ldi-ya, bratishka!', emoji: '🎉', tag: '#SURPRIZ', sound: 'pop' },
+            { id: 't60', headline: 'Choyxona palov', text: 'Oka, bu javobni eshitsangiz choyxonada osh yeyishiz esizdan chiqib qoladi!', emoji: '🍲', tag: '#CHOYXONA', sound: 'vine' },
+            { id: 't61', headline: 'Qora Gentra', text: 'Bunaqa sonla bilan faqat qora Gentra olib, "Xalqlar do‘stligi"da aylanish kere!', emoji: '🖤', tag: '#GENTRA_CLUB', sound: 'pop' },
+            { id: 't62', headline: 'Samsa tandirda', text: '5 minut sabr qil, tandirdan issiq somsa chiqvotti, keyin hisoblimiz!', emoji: '🔥', tag: '#TANDIR', sound: 'pop' },
+            { id: 't63', headline: 'Metro tiqilinch', text: 'Ertalab soat 8:30 dagi Paxtakor metrosidek siqilib ketdi raqamla!', emoji: '🚇', tag: '#PAXTAKOR', sound: 'bruh' },
+            { id: 't64', headline: 'Katta rahmat, oka', text: 'Sizga javob topib berish man uchun sharaf, lekin hozir dam olish vaqti!', emoji: '🫡', tag: '#HURMAT', sound: 'pop' },
+            { id: 't65', headline: 'Paynet ishlamayapti', text: 'Tizimda profilaktika ketvotti, javobingiz 15 minutdan keyin tushadi!', emoji: '⏳', tag: '#PAYNET', sound: 'bruh' },
+            { id: 't66', headline: 'Aka, qarz bering', text: 'Shu raqamchalik pulingiz bo‘sa, oylikkacha 200 ming tashab turing, oka!', emoji: '🙏', tag: '#DOSTLIK', sound: 'pop' },
+            { id: 't67', headline: 'Bosh og‘rig‘i', text: 'Sitramon ichvol, uka, bunaqa qiyin sonlani ko‘rib mani ham boshim og‘ridi.', emoji: '💊', tag: '#SOGLIQ', sound: 'bruh' },
+            { id: 't68', headline: 'Lag‘mon cho‘zildi', text: 'Javob xuddi Qo‘yliqdagi qo‘lbola lag‘mondek cho‘zilib ketdi-yu!', emoji: '🍜', tag: '#LAGMON', sound: 'pop' },
+            { id: 't69', headline: 'Yaxshi niyat', text: 'Niyatni yaxshi qil, brat, bu raqamla tez orada kartangda paydo bo‘lsin!', emoji: '💳', tag: '#DUO', sound: 'pop' },
+            { id: 't70', headline: 'Zapravkada navbat', text: 'Metan zapravkadagi navbatdek uzun javob chiqdi, choy ichib kutamiz!', emoji: '⛽', tag: '#METAN', sound: 'bruh' },
+            { id: 't71', headline: 'Qizla ko‘rmasin', text: 'Bu hisobni qizla ko‘rib qosa, darrov sovchi yuborishga tushib ketadi!', emoji: '💐', tag: '#BOYDOQ', sound: 'pop' },
+            { id: 't72', headline: 'Oqibat yo‘qolmasin', text: 'Raqamla o‘zgaruvchan, brat, muhimi o‘rtadagi oqibat yo‘qolmasin!', emoji: '🤜🤛', tag: '#OQIBAT', sound: 'pop' },
+            { id: 't73', headline: 'Chiroyli yashash', text: 'Bu javob bilan bemalol Chorvoqqa bitta dacha gaplashib qo‘ysang bo‘ladi!', emoji: '🏔️', tag: '#CHORVOQ', sound: 'pop' },
+            { id: 't74', headline: 'Tushlik vaqti', text: 'Soat 1 bo‘ldi, qorin ochdi, kalkulyator ham obedga yopildi!', emoji: '🍽️', tag: '#OBED', sound: 'bruh' },
+            { id: 't75', headline: 'Muzqaymoq yeymiz', text: 'Issiqda miya erib ketdi, yur bitta plombir yeb kelamiz!', emoji: '🍦', tag: '#YOZ_TOSHKENT', sound: 'pop' },
+            { id: 't76', headline: 'Katta bollani ishi', text: 'Mayda-chuyda sonla bilan o‘ralashma, san katta loyihala odamisan!', emoji: '🏢', tag: '#BOSS', sound: 'vine' },
+            { id: 't77', headline: 'Qayta tering', text: 'Barmog‘ing toyib ketdi shekilli, boshqatdan bosib ko‘r-chi, jigar!', emoji: '👆', tag: '#QAYTA', sound: 'bruh' },
+            { id: 't78', headline: 'Sovg‘a tayyor', text: '100-marta bosganingga bitta virtual Malibu sovg‘a qilamiz, haydavur!', emoji: '🎁', tag: '#SOVGA', sound: 'pop' },
+            { id: 't79', headline: 'Xavotir olma', text: 'Hammasi zo‘r bo‘ladi, uka, bu sonla shunchaki vaqtinchalik sinov!', emoji: '🌤️', tag: '#DALDA', sound: 'pop' },
+            { id: 't80', headline: 'Pult qani?', text: 'Televizor pultidek yo‘qolib qoldi to‘g‘ri javob, topomadim!', emoji: '📺', tag: '#QIDIRUV', sound: 'bruh' },
+            { id: 't81', headline: 'Kassir xola', text: 'Kassir xola: "Paket kerakmi? 500 so‘m bo‘ladi" — mana shunaqa javob!', emoji: '🛍️', tag: '#KORZINKA', sound: 'pop' },
+            { id: 't82', headline: 'Boshqa sayyora', text: 'Bu javob Yerdagi matematikaga to‘g‘ri kemidi, Marsdan so‘rash kere!', emoji: '🛸', tag: '#KOSMOS', sound: 'vine' },
+            { id: 't83', headline: 'Yaxshi bola', text: 'San juda yaxshi bolasan-de, shuning uchun sanga kulgili javob berdim!', emoji: '😊', tag: '#SAMIMIY', sound: 'pop' },
+            { id: 't84', headline: 'Qozon kabob', text: 'Jizzax qozon kabobini eslatib yubordi-ku bu raqamla, ishtaha ochildi!', emoji: '🍖', tag: '#MILLIY', sound: 'pop' },
+            { id: 't85', headline: 'Ustoz ko‘rmagan', text: 'Ustoz ko‘rmagan shogird har maqomga yo‘rg‘alar, deb shuni etishadi-da!', emoji: '🎭', tag: '#MAQOL', sound: 'bruh' },
+            { id: 't86', headline: 'Telegram guruh', text: 'Shu javobni sinfdoshla gruppasiga tashab qo‘y, hamma bir kulib olsin!', emoji: '📲', tag: '#SHARE', sound: 'pop' },
+            { id: 't87', headline: 'Batareya 1%', text: 'Telefoning zaryadi o‘lishidan oldin oxirgi kuchi bilan shu memni chiqardi!', emoji: '🪫', tag: '#ZARYAD', sound: 'vine' },
+            { id: 't88', headline: 'O‘yin tugadi', text: 'Game Over! Boshqatdan o‘ynash uchun AC ni bos, bratishka!', emoji: '🕹️', tag: '#GAMER', sound: 'bruh' },
+            { id: 't89', headline: 'Shoshma, uka', text: 'Shoshgan qiz erga yolchimas, sekinroq bos tugmalani, sinib ketadi!', emoji: '🐢', tag: '#SEKINROQ', sound: 'pop' },
+            { id: 't90', headline: 'Katta rahmat!', text: 'Bugungi kayfiyating 100% ko‘tarildi degan umiddaman, do‘stim!', emoji: '🚀', tag: '#KAYFIYAT', sound: 'pop' },
+            { id: 't91', headline: 'Choyxona 21:00', text: 'Kechqurun soat 9 da choyxonada ko‘rishamiz, kech qolma, brat!', emoji: '🕘', tag: '#UCHRASHUV', sound: 'pop' },
+            { id: 't92', headline: 'Suv ichib ol', text: 'Kun issiq, ko‘proq suv ichib yur, raqamla qochib ketmidi!', emoji: '💧', tag: '#SUV', sound: 'pop' },
+            { id: 't93', headline: 'Qora ko‘zoynak', text: 'Quyosh charaqlab ketdi bu javobingdan, ko‘zoynak taqib oldim!', emoji: '😎', tag: '#COOL', sound: 'pop' },
+            { id: 't94', headline: 'Yaxshi dam ol', text: 'Ish ko‘p, lekin dam olishniyam unutma, oka, sog‘liq birinchi o‘rinda!', emoji: '🛋️', tag: '#DAM_OLISH', sound: 'pop' },
+            { id: 't95', headline: 'Katta sahna', text: 'San bilan Stand-Up konsert qisak bo‘larkan, juda qiziq sonla terasan!', emoji: '🎤', tag: '#STANDUP', sound: 'pop' },
+            { id: 't96', headline: 'Sirli raqam', text: 'Bu raqamni hech kimga etma, karta paroling bo‘lib chiqmasin tag‘in!', emoji: '🔐', tag: '#XAVFSIZLIK', sound: 'vine' },
+            { id: 't97', headline: 'O‘zbekcha mehmondo‘stlik', text: 'Keling, o‘tiring, choy iching, javobni keyin gaplashamiz, mehmon!', emoji: '🍵', tag: '#MEHMON', sound: 'pop' },
+            { id: 't98', headline: 'Baxtli tasodif', text: 'Millionta variant ichidan aynan shu mem sanga tushdi, omadli ekansan!', emoji: '🍀', tag: '#OMAD', sound: 'pop' },
+            { id: 't99', headline: 'Yana bitta?', text: 'Mazasi kirib qoldimi? Yana bitta misol terib ko‘r-chi, nima chiqarkan!', emoji: '😜', tag: '#YANA', sound: 'pop' },
+            { id: 't100', headline: 'Qirol Mem 👑', text: 'Tabriklayman, brat! 100 ta memning eng zo‘rini topding, san haqiqiy afsonasan!', emoji: '👑', tag: '#QIROL_100', sound: 'vine' }
+        ];
+
+        // 3. Kalkulyator holati (State)
+        const state = {
+            currentInput: '0',
+            previousInput: null,
+            operator: null,
+            expressionText: '',
+            isMemeShown: false,
+            usedMemeIds: new Set(), // Barcha 100 ta mem takrorlanmasligi uchun
+            pendingCalc: null       // 2 bosqichli iOS modal tasdiqlanishini kutayotgan amal
+        };
+
+        // DOM elementlar
+        const mainDisplay = document.getElementById('mainDisplay');
+        const expressionDisplay = document.getElementById('expressionDisplay');
+        const memePanel = document.getElementById('memePanel');
+        const memeEmoji = document.getElementById('memeEmoji');
+        const memeTag = document.getElementById('memeTag');
+        const memeSubtext = document.getElementById('memeSubtext');
+        const toastMsg = document.getElementById('toastMsg');
+
+        // iOS Modal elementlari
+        const iosConfirmModal = document.getElementById('iosConfirmModal');
+        const iosModalEmoji = document.getElementById('iosModalEmoji');
+        const iosModalTitle = document.getElementById('iosModalTitle');
+        const iosModalDesc = document.getElementById('iosModalDesc');
+        const iosStep1Buttons = document.getElementById('iosStep1Buttons');
+        const iosStep2Buttons = document.getElementById('iosStep2Buttons');
+        const iosBtnNo = document.getElementById('iosBtnNo');
+        const iosBtnYes = document.getElementById('iosBtnYes');
+        const iosBtnNeedAnswer = document.getElementById('iosBtnNeedAnswer');
+        const iosBtnCancel2 = document.getElementById('iosBtnCancel2');
+
+        // Raqamlarni rasmdagi kabi vergul (,) va bo'shliqlar bilan formatlash
+        function formatNumberUz(valStr) {
+            if (valStr === null || valStr === undefined) return '0';
+            if (isNaN(Number(valStr.toString().replace(',', '.')))) return valStr;
+
+            let clean = valStr.toString().replace('.', ',');
+            let parts = clean.split(',');
+            let intPart = parts[0];
+            let decPart = parts[1];
+
+            let sign = '';
+            if (intPart.startsWith('-')) {
+                sign = '-';
+                intPart = intPart.slice(1);
+            }
+            if (intPart.length > 4) {
+                intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+            }
+            return sign + intPart + (decPart !== undefined ? ',' + decPart : '');
+        }
+
+        // Displeyni yangilash
+        function renderDisplay() {
+            if (!state.isMemeShown) {
+                memePanel.classList.add('hidden');
+                const formatted = formatNumberUz(state.currentInput);
+                mainDisplay.textContent = formatted;
+                adjustFontSize(formatted);
+            }
+            expressionDisplay.innerHTML = state.expressionText || '&nbsp;';
+        }
+
+        // Matn uzunligiga qarab shrift o'lchamini moslash
+        function adjustFontSize(text) {
+            const len = text.length;
+            if (len <= 8) {
+                mainDisplay.style.fontSize = '50px';
+            } else if (len <= 12) {
+                mainDisplay.style.fontSize = '38px';
+            } else if (len <= 17) {
+                mainDisplay.style.fontSize = '29px';
+            } else {
+                mainDisplay.style.fontSize = '23px';
+            }
+        }
+
+        // 100 ta Toshkent shevasidagi memlar ichidan TAKRORLANMAS mem tanlash
+        function pickUniqueMeme(a, b, op) {
+            if (state.usedMemeIds.size >= TASHKENT_MEMES.length) {
+                state.usedMemeIds.clear();
+            }
+
+            const n1 = parseFloat((a || '0').toString().replace(/\s/g, '').replace(',', '.'));
+            const n2 = parseFloat((b || '0').toString().replace(/\s/g, '').replace(',', '.'));
+            const combinedStr = `${n1}${op || ''}${n2}`;
+
+            let preferredId = null;
+
+            if (op === '÷' && n2 === 0) {
+                preferredId = 't5'; // Nolga bo'lish
+            } else if (n1 === 1 && n2 === 1 && op === '+') {
+                preferredId = 't1'; // 1 + 1 = 11
+            } else if (n1 === 2 && n2 === 2 && op === '+') {
+                preferredId = 't2'; // 2 + 2 = 5
+            } else if (combinedStr.includes('777')) {
+                preferredId = 't3'; // 777 Malibu
+            } else if (n1 === 0 && n2 === 0) {
+                preferredId = 't4'; // Karmonda 0
+            } else if ((n1 >= 1000000 || n2 >= 1000000)) {
+                preferredId = 't6'; // Soliq kelyapti
+            }
+
+            if (preferredId && !state.usedMemeIds.has(preferredId)) {
+                const found = TASHKENT_MEMES.find(m => m.id === preferredId);
+                if (found) {
+                    state.usedMemeIds.add(found.id);
+                    return found;
+                }
+            }
+
+            // Hali ko'rsatilmagan memlar orasidan tasodifiy birini olish
+            const available = TASHKENT_MEMES.filter(m => !state.usedMemeIds.has(m.id));
+            const randomIndex = Math.floor(Math.random() * available.length);
+            const chosen = available[randomIndex];
+            state.usedMemeIds.add(chosen.id);
+
+            // Qo'shish amalida ba'zan sonlarni yonma-yon yopishtirib chiqarish effekti
+            if (op === '+' && Math.random() < 0.22 && n1 > 0 && n2 > 0 && n1 < 100 && n2 < 100) {
+                const glued = `${Math.floor(n1)}${Math.floor(n2)}`;
+                return {
+                    ...chosen,
+                    headline: `${glued} (yopishdi!)`,
+                    text: `${Math.floor(n1)} bilan ${Math.floor(n2)} ni qo‘shsa yonma-yon "${glued}" bo‘ladi-de! ${chosen.text}`
+                };
+            }
+
+            return chosen;
+        }
+
+        // Raqam kiritish
+        function handleNumber(num) {
+            sound.playClick('num');
+
+            if (state.isMemeShown) {
+                state.currentInput = num;
+                state.previousInput = null;
+                state.operator = null;
+                state.expressionText = '';
+                state.isMemeShown = false;
+            } else {
+                if (state.currentInput === '0') {
+                    state.currentInput = num;
+                } else if (state.currentInput.replace(',', '').length < 12) {
+                    state.currentInput += num;
+                }
+            }
+            renderDisplay();
+        }
+
+        // Vergul kiritish
+        function handleComma() {
+            sound.playClick('num');
+
+            if (state.isMemeShown) {
+                state.currentInput = '0,';
+                state.previousInput = null;
+                state.operator = null;
+                state.expressionText = '';
+                state.isMemeShown = false;
+            } else if (!state.currentInput.includes(',')) {
+                state.currentInput += ',';
+            }
+            renderDisplay();
+        }
+
+        // Matematik amal (+, -, x, ÷)
+        function handleOperator(op) {
+            sound.playClick('op');
+
+            if (state.isMemeShown) {
+                state.previousInput = '0';
+                state.operator = op;
+                state.currentInput = '0';
+                state.isMemeShown = false;
+                state.expressionText = `0 ${op}`;
+                renderDisplay();
+                return;
+            }
+
+            if (state.operator && state.previousInput !== null && state.currentInput === '0') {
+                state.operator = op;
+                state.expressionText = `${state.previousInput} ${op}`;
+            } else {
+                state.previousInput = state.currentInput;
+                state.operator = op;
+                state.expressionText = `${state.previousInput} ${op}`;
+                state.currentInput = '0';
+            }
+            renderDisplay();
+        }
+
+        // Ildiz (√) va Foiz (%) amallari ham 2 bosqichli tasdiqlash oynasini ochadi
+        function handleSpecialUnary(type) {
+            sound.playClick('op');
+
+            const rawVal = state.isMemeShown ? '0' : state.currentInput;
+            const expr = type === 'sqrt'
+                ? `√(${formatNumberUz(rawVal)})`
+                : `${formatNumberUz(rawVal)}%`;
+
+            state.pendingCalc = {
+                a: rawVal,
+                b: '',
+                op: type === 'sqrt' ? '√' : '%',
+                expr: expr
+            };
+            openIosModalStep1();
+        }
+
+        // '=' tugmasi bosilganda 2 bosqichli iOS modalini ishga tushirish
+        function handleEquals() {
+            sound.playClick('eq');
+
+            let a = state.previousInput !== null ? state.previousInput : state.currentInput;
+            let b = state.currentInput;
+            let op = state.operator;
+            let expr = '';
+
+            if (op && state.previousInput !== null) {
+                expr = `${formatNumberUz(a)} ${op} ${formatNumberUz(b)}`;
+            } else {
+                expr = `${formatNumberUz(b)} = ?`;
+            }
+
+            state.pendingCalc = { a, b, op, expr };
+            openIosModalStep1();
+        }
+
+        // 1-BOSQICH iOS MODAL: "Rostanam javobni bilmoqchimisan?"
+        function openIosModalStep1() {
+            iosModalEmoji.textContent = '🤔';
+            iosModalTitle.textContent = 'Rostanam javobni bilmoqchimisan?';
+            iosModalDesc.textContent = 'Keyin afsuslanib yurmagin tag‘in, oka...';
+            iosStep1Buttons.classList.remove('hidden');
+            iosStep2Buttons.classList.add('hidden');
+            iosConfirmModal.classList.add('active');
+        }
+
+        // 2-BOSQICH iOS MODAL: "Yana o'ylab ko'r..." va "Manga javob kere" tugmasi
+        function openIosModalStep2() {
+            sound.playClick('ios');
+            iosModalEmoji.textContent = '🧐';
+            iosModalTitle.textContent = 'Yana o‘ylab ko‘r...';
+            iosModalDesc.textContent = 'Oxirgi imkoniyat, javobni ko‘rsang kulaverib qotib qolasan!';
+            iosStep1Buttons.classList.add('hidden');
+            iosStep2Buttons.classList.remove('hidden');
+            iosStep2Buttons.classList.add('flex');
+        }
+
+        function closeIosModal() {
+            sound.playClick('ios');
+            iosConfirmModal.classList.remove('active');
+            state.pendingCalc = null;
+        }
+
+        // 2-bosqich tugmasi bosilganda haqiqiy mem javobini chiqarish
+        function revealFinalMeme() {
+            if (!state.pendingCalc) return;
+            const { a, b, op, expr } = state.pendingCalc;
+            iosConfirmModal.classList.remove('active');
+            state.pendingCalc = null;
+
+            const meme = pickUniqueMeme(a, b, op);
+            sound.playMemeSound(meme.sound);
+
+            state.isMemeShown = true;
+            state.expressionText = expr;
+
+            mainDisplay.textContent = meme.headline;
+            adjustFontSize(meme.headline);
+
+            memeEmoji.textContent = meme.emoji;
+            memeTag.textContent = meme.tag;
+            memeSubtext.textContent = meme.text;
+
+            memePanel.classList.remove('hidden', 'meme-animate');
+            void memePanel.offsetWidth;
+            memePanel.classList.add('meme-animate');
+
+            state.previousInput = null;
+            state.operator = null;
+            renderDisplay();
+        }
+
+        // AC (Tozalash)
+        function handleClear() {
+            sound.playClick('ac');
+            state.currentInput = '0';
+            state.previousInput = null;
+            state.operator = null;
+            state.expressionText = '';
+            state.isMemeShown = false;
+            state.pendingCalc = null;
+            iosConfirmModal.classList.remove('active');
+            renderDisplay();
+        }
+
+        // Tugmalar hodisalari
+        document.querySelectorAll('.neu-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const num = btn.getAttribute('data-num');
+                const op = btn.getAttribute('data-op');
+                const action = btn.getAttribute('data-action');
+
+                if (num !== null) handleNumber(num);
+                else if (op !== null) handleOperator(op);
+                else if (action === 'comma') handleComma();
+                else if (action === 'clear') handleClear();
+                else if (action === 'equals') handleEquals();
+                else if (action === 'sqrt' || action === 'percent') handleSpecialUnary(action);
+            });
+        });
+
+        // iOS Modal tugmalari hodisalari
+        iosBtnNo.addEventListener('click', closeIosModal);
+        iosBtnYes.addEventListener('click', openIosModalStep2);
+        iosBtnNeedAnswer.addEventListener('click', revealFinalMeme);
+        iosBtnCancel2.addEventListener('click', closeIosModal);
+
+        // Memni nusxalash (Clipboard)
+        document.getElementById('copyMemeBtn').addEventListener('click', () => {
+            sound.playClick('ios');
+            const shareText = `🧮 Mem Kalkulyator:\n${state.expressionText} = ${mainDisplay.textContent}\n${memeEmoji.textContent} ${memeSubtext.textContent}`;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = shareText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            toastMsg.style.opacity = '1';
+            setTimeout(() => {
+                toastMsg.style.opacity = '0';
+            }, 2000);
+        });
+
+        // Klaviatura bilan boshqarish
+        window.addEventListener('keydown', (e) => {
+            if (iosConfirmModal.classList.contains('active')) {
+                if (e.key === 'Escape') closeIosModal();
+                else if (e.key === 'Enter') {
+                    if (!iosStep1Buttons.classList.contains('hidden')) openIosModalStep2();
+                    else revealFinalMeme();
+                }
+                return;
+            }
+
+            if (e.key >= '0' && e.key <= '9') handleNumber(e.key);
+            else if (e.key === ',' || e.key === '.') handleComma();
+            else if (e.key === '+') handleOperator('+');
+            else if (e.key === '-') handleOperator('-');
+            else if (e.key === '*' || e.key.toLowerCase() === 'x') handleOperator('x');
+            else if (e.key === '/') { e.preventDefault(); handleOperator('÷'); }
+            else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); handleEquals(); }
+            else if (e.key === 'Escape' || e.key === 'Backspace') handleClear();
+        });
+
+        // Boshlang'ich holatni chizish
+        renderDisplay();
+    </script>
+</body>
+</html>
